@@ -1,23 +1,24 @@
 # Deploy Strategy for Oracle database.
 Deploy script performs next steps to deploy an Oracle database by specified configuration:
+
 1. Start up.
-  1.1. Mandatory attributes.
-  1.2. Set up `SQL*Plus` options.
-  1.3. Check connections.
+   1. Mandatory attributes.
+   2. Set up `SQL*Plus` options.
+   3. Check connections.
 2. Start spooling into log file.
 3. Show deploy information.
 4. Deploy database source code and scripts.
-  4.1. Connect to schema.
-  4.2. Set up `SQL*Plus` options.
-  4.3. Check deploy tables.
-  4.4. Start deploying.
-  4.5. Deploy all scripts defined with `BEFORE` condition.
-  4.6. Drop all source code.
-  4.7. Deploy all source code.
-  4.8. Compile schema.
-  4.9. Check schema objects.
-  4.10. Deploy all scripts defined with `AFTER` condition.
-  4.11. Finish deploying.
+   1. Connect to schema.
+   2. Set up `SQL*Plus` options.
+   3. Check deploy tables.
+   4. Start deploying.
+   5. Execute scripts before source code drop.
+   6. Drop all source code.
+   7. Deploy all source code.
+   8. Compile schema.
+   9. Check schema objects.
+   10. Execute scripts after source code deploy and invalid objects compilation.
+   11. Finish deploying.
 5. Finish spooling into log file.
 6. Exit.
 
@@ -105,10 +106,8 @@ The script checks mandatory deploy tables:
 The script updates information about previous latest deploy by setting `is_current` attribute as `N`.
 Than the script inserts information about current deploy in `deploy$version` table.
 
-#### 4.5. Deploy all scripts defined with `BEFORE` condition.
-The script deploys all scripts defined with `BEFORE` condition in order specified in configuration.
-The `BEFORE` condition means before source code drop.
-
+#### 4.5. Execute scripts before source code drop.
+The script executes scripts defined with `BEFORE` condition in order specified in configuration.
 Scripts with `REUSABLE` type run each deploy without limitation, meantime scripts with `ONE_TIME` type run only once in corresponding schema for certain database.
 
 #### 4.6. Drop all source code.
@@ -125,10 +124,8 @@ The script checks schema objects for invalid objects.
 The check is successful if no invalid objects in affected schema.
 The check fails if at least one invalid object exists in affected schema.
 
-#### 4.10. Deploy all scripts defined with `AFTER` condition.
-The script deploys all scripts defined with `AFTER` condition in order specified in configuration.
-The `AFTER` condition means after source code deploy and compilation. 
-
+#### 4.10. Execute scripts after source code deploy and invalid objects compilation.
+The script executes scripts defined with `AFTER` condition in order specified in configuration.
 Scripts with `REUSABLE` type run each deploy without limitation, meantime scripts with `ONE_TIME` type run only once in corresponding schema for certain database.
 
 #### 4.11. Finish deploy.
