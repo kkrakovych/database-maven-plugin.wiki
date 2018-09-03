@@ -1,4 +1,4 @@
-# Deploy Strategy for Oracle database.
+# Deploy Strategy for Oracle Database.
 Deploy script performs next steps to deploy an Oracle database by specified configuration:
 
 1. Start up.
